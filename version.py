@@ -5,5 +5,5 @@ MINOR: neue Funktionen, abwärtskompatibel
 PATCH: Fehlerbehebungen und kleine Anpassungen
 """
 
-__version__ = "1.9.1"
+__version__ = "1.10.0"
 APP_NAME = "Outfit-Dashboard-MK1"

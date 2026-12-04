@@ -457,6 +457,52 @@ def page_terms():
     return render_template("terms.html", page="terms")
 
 
+# ---------------------------------------------------------------------------
+# Web-App: Symbole und Manifest ("Zum Home-Bildschirm" auf iPad/iPhone/Android)
+# ---------------------------------------------------------------------------
+
+ICON_DIR = os.path.join(RESOURCE_DIR, "static", "icons")
+
+
+@app.route("/apple-touch-icon.png")
+@app.route("/apple-touch-icon-precomposed.png")
+def apple_touch_icon():
+    """Safari fragt diese Adressen auch direkt ab (ohne Verweis im Seitenkopf)."""
+    return send_from_directory(ICON_DIR, "apple-touch-icon.png", mimetype="image/png", max_age=86400)
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(ICON_DIR, "favicon-32.png", mimetype="image/png", max_age=86400)
+
+
+@app.route("/manifest.webmanifest")
+def web_manifest():
+    v = f"?v={__version__}"
+    manifest = {
+        "name": "Outfit-Dashboard",
+        "short_name": "Outfit",
+        "description": "Outfit-Vorschläge passend zum Tageswetter",
+        "lang": "de",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#0b0d10",
+        "theme_color": "#14171c",
+        "icons": [
+            {"src": f"/static/icons/icon-192.png{v}", "sizes": "192x192", "type": "image/png"},
+            {"src": f"/static/icons/icon-512.png{v}", "sizes": "512x512", "type": "image/png"},
+            {"src": f"/static/icons/icon-maskable-512.png{v}", "sizes": "512x512", "type": "image/png",
+             "purpose": "maskable"},
+            {"src": f"/static/icons/apple-touch-icon.png{v}", "sizes": "180x180", "type": "image/png"},
+        ],
+    }
+    resp = app.response_class(json.dumps(manifest, ensure_ascii=False, indent=2),
+                              mimetype="application/manifest+json")
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 @app.route("/bilder/<path:filename>")
 def serve_image(filename):
     filename = os.path.basename(filename)

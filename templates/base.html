@@ -11,6 +11,14 @@
   <meta name="format-detection" content="telephone=no">
   <title>{% block title %}Outfit-Dashboard{% endblock %} · {{ app_name }}</title>
   <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon-32.png') }}?v={{ version }}" type="image/png" sizes="32x32">
+  <!-- Symbol für "Zum Home-Bildschirm" auf iPad/iPhone (iOS nutzt nur PNG, kein SVG) -->
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}?v={{ version }}">
+  <link rel="apple-touch-icon" sizes="120x120" href="{{ url_for('static', filename='icons/apple-touch-icon-120.png') }}?v={{ version }}">
+  <link rel="apple-touch-icon" sizes="152x152" href="{{ url_for('static', filename='icons/apple-touch-icon-152.png') }}?v={{ version }}">
+  <link rel="apple-touch-icon" sizes="167x167" href="{{ url_for('static', filename='icons/apple-touch-icon-167.png') }}?v={{ version }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}?v={{ version }}">
+  <link rel="manifest" href="/manifest.webmanifest?v={{ version }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ version }}">
 </head>
 <body class="page-{{ page }}">

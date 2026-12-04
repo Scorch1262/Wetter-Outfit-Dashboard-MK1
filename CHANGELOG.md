@@ -2,6 +2,23 @@
 
 Alle Änderungen am Outfit-Dashboard-MK1. Versionierung nach Semantic Versioning.
 
+## [1.10.0] – 2026-12-04
+
+### Neu
+- **Eigenes App-Symbol für den Home-Bildschirm** von iPad und iPhone
+  („Zum Home-Bildschirm“ in Safari): T-Shirt mit Sonne im Dashboard-Design,
+  Name „Outfit“
+  - PNG-Symbole in `static/icons/` für iPad (152/167 px), iPhone (120/180 px),
+    Android (192/512 px, maskable) und Browser-Tab (32 px); randlos quadratisch
+    ohne Transparenz, da iPadOS die Ecken selbst abrundet
+  - Verweise `apple-touch-icon` im Seitenkopf mit Versionsnummer (neues Symbol
+    wird nach Updates geladen)
+  - Web-App-Manifest unter `/manifest.webmanifest` (Name, Farben,
+    Vollbild-Start, Symbole)
+  - Symbol auch unter `/apple-touch-icon.png`, `/apple-touch-icon-precomposed.png`
+    und `/favicon.ico`, die Safari bzw. Browser direkt abfragen
+- `packaging/make_web_icons.py` zeichnet die Symbole neu (nur bei Motivänderung)
+
 ## [1.9.1] – 2026-10-14
 
 ### Behoben

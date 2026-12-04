@@ -8,7 +8,7 @@ getestet für **Slate 7** (GL-BE3600) und **Brume 2** (GL-MT2500 / GL-MT2500A).
 Zusätzlich gibt es eine **Windows-EXE** und eine **macOS-App**, die per GitHub
 Actions automatisch gebaut und als Release veröffentlicht werden.
 
-Aktuelle Version: **v1.9.1**
+Aktuelle Version: **v1.10.0**
 
 > **Alles in einem Ordner:** `/root/Outfit-Dashboard` (auf dem Router
 > `root@GL-BE3600:~# Outfit-Dashboard`). Die Nutzerdaten liegen darin im
@@ -142,11 +142,13 @@ passenden Stufen umgerechnet.
 ├── config.example.json     Vorlage für daten/config.json
 ├── templates/              base, index (Nutzer), settings, terms
 ├── static/                 style.css, common.js, user.js, settings.js, icon.svg
+│   └── icons/              App-Symbole (iPad/iPhone/Android) als PNG
 ├── .github/workflows/
 │   └── build-release.yml   GitHub Actions: EXE, Mac-App, Router-Paket, Release
 ├── packaging/
 │   ├── outfit_dashboard.spec  PyInstaller-Spezifikation (Windows/macOS)
-│   └── make_icon.py        zeichnet das Programm-Icon beim Build
+│   ├── make_icon.py        zeichnet das Programm-Icon beim Build
+│   └── make_web_icons.py   zeichnet die App-Symbole in static/icons/ (nur bei Motivänderung)
 ├── openwrt/
 │   ├── install.sh          Installation und Update (GL.iNet Slate 7 / Brume 2)
 │   ├── update.sh           Update – ersetzt nur die Programmdateien
@@ -449,11 +451,20 @@ Ein abweichender Pfad kann über die Umgebungsvariable `OUTFIT_CONFIG` gesetzt w
 
 ---
 
-## iPhone
+## iPhone und iPad
 
 - Layout für 375–430 px Breite ausgelegt, Safe-Area (Notch / Home-Indicator)
   berücksichtigt, Eingabefelder mit 16 px (kein Auto-Zoom), Touch-Ziele ≥ 44 px
-- **Zum Home-Bildschirm hinzufügen** (Safari → Teilen) öffnet das Dashboard wie eine App
+- **Zum Home-Bildschirm hinzufügen** (Safari → Teilen → „Zum Home-Bildschirm“)
+  öffnet das Dashboard wie eine App – mit eigenem Symbol (T-Shirt mit Sonne im
+  Dashboard-Design) und dem Namen „Outfit“
+  - Symbole in allen Größen für iPad (152/167 px), iPhone (120/180 px) und
+    Android (192/512 px, „maskable“) unter `static/icons/`, dazu ein
+    Web-App-Manifest unter `/manifest.webmanifest`
+  - Safari fragt `/apple-touch-icon.png` auch direkt ab – das Dashboard liefert es dort ebenfalls aus
+  - **Wurde die Seite schon vorher auf dem Home-Bildschirm gespeichert,** zeigt
+    iPadOS weiter das alte Bild: das Symbol löschen und die Seite neu über
+    Teilen → „Zum Home-Bildschirm“ hinzufügen
 - Fotos können direkt mit der Kamera aufgenommen werden
 
 ---
